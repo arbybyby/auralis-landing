@@ -56,7 +56,7 @@ function QueryPanel() {
 
 function ApiPanel() {
   return (
-    <div className="rounded-md border border-line bg-void font-mono text-eyebrow">
+    <div className="flex-1 rounded-md border border-line bg-void font-mono text-eyebrow">
       <p className="border-b border-line px-5 py-3 break-all">{api.request}</p>
       <p className="px-5 pt-3 text-muted">{api.status}</p>
       <pre className="overflow-x-auto px-5 pt-2 pb-4 text-muted">
@@ -76,8 +76,8 @@ export function Features() {
         </Heading>
       </div>
 
-      <div className="mt-14 grid gap-4 lg:grid-cols-[1.5fr_1fr] lg:items-start">
-        <article className="flex flex-col gap-8 rounded-lg border border-line bg-surface p-6 md:p-10">
+      <div className="mt-14 grid gap-4 lg:grid-cols-[1.5fr_1fr]">
+        <article className="flex flex-col gap-8 rounded-lg border border-line bg-surface p-6 md:p-8">
           <div>
             <Heading level={3}>{query.title}</Heading>
             <p className="mt-3 max-w-lg text-muted">{query.text}</p>
@@ -90,7 +90,10 @@ export function Features() {
             <Heading level={3}>{api.title}</Heading>
             <p className="mt-3 text-muted">{api.text}</p>
           </div>
-          <ApiPanel />
+          {/* Fills the rest of the card, so both cards end on the same line. */}
+          <div className="flex flex-1 flex-col">
+            <ApiPanel />
+          </div>
         </article>
 
         <ul className="grid divide-y divide-line rounded-lg border border-line px-6 md:grid-cols-2 md:gap-8 md:divide-y-0 md:px-8 lg:col-span-2">

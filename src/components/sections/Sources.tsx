@@ -3,38 +3,43 @@ import { sourcesContent } from "@/content/sources";
 
 export function Sources() {
   return (
+    // Opaque, so the globe never shows through the numbers.
     <section
       aria-labelledby="sources-label"
-      className="border-y border-line bg-surface/60 py-14"
+      className="relative border-y border-line bg-void py-12 md:py-16"
     >
-      <Container className="grid gap-12 lg:grid-cols-[1fr_2fr] lg:gap-16">
-        <div>
-          <p id="sources-label" className="font-mono text-eyebrow text-muted">
+      <Container>
+        <dl className="grid grid-cols-3 divide-x divide-line">
+          {sourcesContent.facts.map((fact) => (
+            <div
+              key={fact.label}
+              className="flex flex-col gap-3 px-3 first:pl-0 last:pr-0 sm:px-8"
+            >
+              <dd className="order-first text-h3 leading-none font-medium sm:text-h2 sm:leading-none">
+                {fact.value}
+              </dd>
+              <dt className="text-eyebrow text-muted sm:text-small">
+                {fact.label}
+              </dt>
+            </div>
+          ))}
+        </dl>
+
+        <div className="mt-10 flex flex-col gap-4 border-t border-line pt-6 md:mt-14 md:flex-row md:gap-8">
+          <p
+            id="sources-label"
+            className="shrink-0 font-mono text-eyebrow text-muted md:w-24"
+          >
             {sourcesContent.label}
           </p>
-          <ul className="mt-6 grid grid-cols-2 gap-x-6 gap-y-3 font-mono text-small sm:grid-cols-3 lg:grid-cols-1 xl:grid-cols-2">
+          <ul className="grid grid-cols-2 gap-x-6 gap-y-3 font-mono text-eyebrow md:flex md:flex-wrap md:gap-y-2">
             {sourcesContent.sources.map((source) => (
-              <li key={source.name} className="flex flex-col">
-                <span>{source.name}</span>
-                <span className="text-eyebrow text-muted">{source.kind}</span>
+              <li key={source.name} className="flex flex-col md:block">
+                {source.name} <span className="text-muted">{source.kind}</span>
               </li>
             ))}
           </ul>
         </div>
-
-        <dl className="grid grid-cols-3 content-end gap-4 sm:gap-8">
-          {sourcesContent.facts.map((fact) => (
-            <div
-              key={fact.label}
-              className="flex flex-col-reverse justify-end gap-2 border-t border-line pt-6"
-            >
-              <dt className="max-w-40 text-eyebrow text-muted sm:text-small">
-                {fact.label}
-              </dt>
-              <dd className="text-h3 font-medium sm:text-h2">{fact.value}</dd>
-            </div>
-          ))}
-        </dl>
       </Container>
     </section>
   );

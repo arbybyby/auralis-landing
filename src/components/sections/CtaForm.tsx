@@ -34,7 +34,11 @@ export function CtaForm({ copy }: CtaFormProps) {
   }
 
   return (
-    <form onSubmit={handleSubmit} noValidate className="w-full max-w-xl">
+    <form
+      onSubmit={handleSubmit}
+      noValidate
+      className="relative w-full max-w-xl lg:justify-self-end"
+    >
       <label htmlFor={inputId} className="sr-only">
         {copy.label}
       </label>
@@ -55,7 +59,7 @@ export function CtaForm({ copy }: CtaFormProps) {
       <p
         id={messageId}
         role="alert"
-        className="mt-3 min-h-5 pl-6 text-small text-signal"
+        className="absolute top-full mt-3 pl-6 text-small text-signal"
       >
         {status === "invalid" ? copy.invalid : null}
       </p>

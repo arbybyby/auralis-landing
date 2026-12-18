@@ -25,12 +25,12 @@ export function Scenario() {
           </p>
         </div>
 
-        <ol className="relative flex flex-col">
+        <ol className="flex flex-col border-b border-line">
           {scenario.events.map((event) => (
             <li
               key={event.time}
               className={cn(
-                "grid grid-cols-[3.5rem_1fr] gap-4 border-t border-line py-6 md:grid-cols-[4rem_10rem_1fr]",
+                "grid flex-1 grid-cols-[3.5rem_1fr] content-start gap-4 border-t border-line py-6 md:grid-cols-[4rem_10rem_1fr]",
                 event.isAlert && "border-signal/60",
               )}
             >
