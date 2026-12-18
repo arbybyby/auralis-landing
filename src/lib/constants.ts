@@ -86,8 +86,6 @@ export interface SceneTierSettings {
   frameRate: number | null;
   /** Whether the planet's side facing the pointer lights up. */
   pointerGlow: boolean;
-  /** Whether the full opening sequence plays; otherwise the page simply fades in. */
-  fullIntro: boolean;
 }
 
 /**
@@ -105,7 +103,6 @@ export const SCENE_TIERS = {
     arcCount: 7,
     frameRate: null,
     pointerGlow: true,
-    fullIntro: false,
   },
   medium: {
     dpr: { min: 1, max: 1.25 },
@@ -117,7 +114,6 @@ export const SCENE_TIERS = {
     arcCount: 4,
     frameRate: null,
     pointerGlow: true,
-    fullIntro: false,
   },
   // No bloom, no trails, no pointer glow, half the frame rate: the planet still turns and arcs fly.
   low: {
@@ -130,12 +126,11 @@ export const SCENE_TIERS = {
     arcCount: 3,
     frameRate: 30,
     pointerGlow: false,
-    fullIntro: false,
   },
 } satisfies Record<"high" | "medium" | "low", SceneTierSettings>;
 
 /**
- * Runtime quality: once the intro has handed over, the scene steps down for good whenever it
+ * Runtime quality: once the page has settled, the scene steps down for good whenever it
  * cannot keep up, one step at a time (see lib/sceneQuality.ts for the order of the steps).
  */
 export const ADAPTIVE_QUALITY = {
@@ -204,7 +199,7 @@ export const PLANET = {
     land: 0.9,
     ocean: 0.22,
   },
-  /** Fixed seed for the per-point randomness (size, hue and the intro assembly order). */
+  /** Fixed seed for the per-point randomness (size and hue). */
   seed: 3,
 } as const;
 

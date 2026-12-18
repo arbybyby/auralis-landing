@@ -53,7 +53,7 @@ function hasGpuWebGL(): boolean {
 }
 
 /**
- * Measures the device. The boot script (lib/intro.ts) repeats the GPU check and the signs of "low"
+ * Measures the device. The boot script (lib/bootScript.ts) repeats the GPU check and the signs of "low"
  * before first paint, so the two must stay in step.
  */
 function detectTier(): DeviceTier {

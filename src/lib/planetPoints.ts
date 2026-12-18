@@ -15,8 +15,6 @@ export interface PlanetPoints {
   land: Float32Array;
   /** A stable random value in [0, 1) per point. */
   seeds: Float32Array;
-  /** Four more per point, from a separate sequence so they leave `seeds` unchanged. */
-  randoms: Float32Array;
 }
 
 const GOLDEN_ANGLE = Math.PI * (3 - Math.sqrt(5));
@@ -50,9 +48,7 @@ export function createPlanetPoints(
   const positions = new Float32Array(points.length * 3);
   const land = new Float32Array(points.length);
   const seeds = new Float32Array(points.length);
-  const randoms = new Float32Array(points.length * 4);
   const random = createRandom(seed);
-  const extraRandom = createRandom(seed + 1);
   const slots = shuffledIndices(points.length, createRandom(seed + 2));
 
   points.forEach(([x, y, z], index) => {
@@ -60,13 +56,9 @@ export function createPlanetPoints(
     positions.set([x * radius, y * radius, z * radius], slot * 3);
     land[slot] = index < landPoints.length ? 1 : 0;
     seeds[slot] = random();
-    randoms.set(
-      [extraRandom(), extraRandom(), extraRandom(), extraRandom()],
-      slot * 4,
-    );
   });
 
-  return { positions, land, seeds, randoms };
+  return { positions, land, seeds };
 }
 
 /** The numbers 0 to count - 1 in a random order (a Fisher-Yates shuffle). */

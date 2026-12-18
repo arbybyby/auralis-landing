@@ -2,7 +2,6 @@
 
 import { CAMERA, DESKTOP_QUERY, SCENE_SCROLL } from "@/lib/constants";
 import { gsap, ScrollTrigger, useGSAP } from "@/lib/gsap";
-import { isIntroRunning, subscribeIntro } from "@/lib/introStore";
 import {
   copySceneState,
   sampleSceneStates,
@@ -20,13 +19,12 @@ function sceneUnitsPerPixel(z: number): number {
 }
 
 /**
- * Scrubs the scene smoothly between section states as the page scrolls. Paused while the intro
- * holds the globe; returns the cleanup for that subscription.
+ * Scrubs the scene smoothly between section states as the page scrolls.
  */
 function scrubBetweenSections(
   sections: HTMLElement[],
   states: SceneState[],
-): () => void {
+): void {
   // Measuring triggers only: each `start` is the scroll position at which its section sits
   // centred on screen, and ScrollTrigger keeps it current through resizes and refreshes.
   const centres = sections.map((section) =>
@@ -57,9 +55,7 @@ function scrubBetweenSections(
     {
       position: () => ScrollTrigger.maxScroll(window),
       ease: "none",
-      onUpdate: () => {
-        if (!isIntroRunning()) update();
-      },
+      onUpdate: update,
       scrollTrigger: {
         start: 0,
         end: "max",
@@ -70,10 +66,6 @@ function scrubBetweenSections(
   );
   scroll.position = window.scrollY;
   update();
-  // Take over from wherever the page is once the intro hands it back.
-  return subscribeIntro(() => {
-    if (!isIntroRunning()) update();
-  });
 }
 
 /** Reduced motion: no scrubbing, the scene simply switches when another section takes over. */
@@ -128,7 +120,7 @@ export function SceneScrollDriver() {
           switchBetweenSections(sections, states);
           return;
         }
-        return scrubBetweenSections(sections, states);
+        scrubBetweenSections(sections, states);
       },
     );
     return () => media.revert();

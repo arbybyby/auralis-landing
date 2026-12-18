@@ -18,7 +18,6 @@ import { useReducedMotion } from "@/hooks/useReducedMotion";
 import { useSceneQuality } from "@/hooks/useSceneQuality";
 import { CAMERA, SCENE_TIERS } from "@/lib/constants";
 import type { DeviceTier } from "@/lib/deviceTier";
-import { markIntroReady } from "@/lib/introStore";
 import {
   getSceneHealth,
   getServerSceneHealth,
@@ -70,10 +69,6 @@ function onContextLost(event: Event): void {
   // Without this the browser never tries to bring the context back.
   event.preventDefault();
   reportContextLost();
-}
-
-function handleCreated(): void {
-  markIntroReady("scene");
 }
 
 // The canvas only mounts in the browser, so the server answer is never used for rendering.
@@ -136,11 +131,6 @@ export function SceneCanvas({ tier }: SceneCanvasProps) {
     };
   }, []);
 
-  // Without bloom there is nothing for the intro to wait for on that count.
-  useEffect(() => {
-    if (!quality.bloom) markIntroReady("effects");
-  }, [quality.bloom]);
-
   // Written straight to the element, so fading with the scroll never re-renders React and keeps
   // working while the canvas itself is paused.
   const layerRef = useRef<HTMLDivElement>(null);
@@ -171,7 +161,6 @@ export function SceneCanvas({ tier }: SceneCanvasProps) {
         )}
         gl={GL_OPTIONS}
         camera={CAMERA_OPTIONS}
-        onCreated={handleCreated}
         // The canvas wrapper sets pointer-events itself, so the parent's class alone is not enough.
         style={{ pointerEvents: "none" }}
       >

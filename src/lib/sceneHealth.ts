@@ -1,6 +1,5 @@
 import { SCENE_RECOVERY, STATIC_PLANET } from "@/lib/constants";
 import { storeDeviceTier } from "@/lib/deviceTier";
-import { reportSceneFailed } from "@/lib/introStore";
 
 /** Whether the live scene can run, and which canvas it is on. */
 export interface SceneHealth {
@@ -49,14 +48,13 @@ export function showStaticPlanet(): void {
 
 /**
  * Gives up on the live scene for the rest of the session: the static planet takes its place,
- * later loads skip straight to it, and the intro hands the page over at once.
+ * and later loads skip straight to it.
  */
 export function reportSceneFailure(): void {
   if (health.failed) return;
   window.clearTimeout(restoreTimer);
   showStaticPlanet();
   storeDeviceTier("none");
-  reportSceneFailed();
   update({ failed: true, contextLost: false });
 }
 

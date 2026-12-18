@@ -15,7 +15,7 @@ interface SceneErrorBoundaryState {
 
 /**
  * Catches anything the 3D tree throws, a WebGL context that cannot be created included, and lets
- * the static planet take over, so a crash never blanks the page or leaves the intro waiting.
+ * the static planet take over, so a crash never blanks the page.
  */
 export class SceneErrorBoundary extends Component<
   SceneErrorBoundaryProps,

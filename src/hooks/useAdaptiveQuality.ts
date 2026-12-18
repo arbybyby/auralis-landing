@@ -2,8 +2,6 @@ import { useFrame } from "@react-three/fiber";
 import { useRef } from "react";
 
 import { ADAPTIVE_QUALITY } from "@/lib/constants";
-import { INTRO } from "@/lib/intro";
-import { introState, isIntroRunning } from "@/lib/introStore";
 import { getQualityLevel, stepDownQuality } from "@/lib/qualityStore";
 import type { SceneQuality } from "@/lib/sceneQuality";
 
@@ -17,8 +15,7 @@ interface FrameSample {
 
 /**
  * Watches the real frame rate once the page is settled and steps the scene's quality down a rung
- * whenever it falls short of `targetFps`. Never during the intro, which is meant to be heavy;
- * never back up; at most one step per cooldown. Must be used inside the canvas.
+ * whenever it falls short of `targetFps`. Never back up; at most one step per cooldown. Must be used inside the canvas.
  */
 export function useAdaptiveQuality(
   ladder: readonly SceneQuality[],
@@ -34,11 +31,7 @@ export function useAdaptiveQuality(
   useFrame((_, delta) => {
     const state = sample.current;
     // A long gap is a pause (a hidden tab, a paused canvas), not slowness: start over after it.
-    const isSettled =
-      enabled &&
-      !isIntroRunning() &&
-      introState.time >= INTRO.phases.end &&
-      delta <= ADAPTIVE_QUALITY.maxFrameSeconds;
+    const isSettled = enabled && delta <= ADAPTIVE_QUALITY.maxFrameSeconds;
     if (!isSettled) {
       state.wait = ADAPTIVE_QUALITY.settleSeconds;
       state.frames = 0;

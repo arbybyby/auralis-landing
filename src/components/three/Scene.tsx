@@ -56,7 +56,6 @@ export function Scene({ settings, quality, ladder, animated }: SceneProps) {
           trails={quality.trails}
           arcCount={quality.arcCount}
           animated={animated}
-          introEffects={settings.fullIntro}
           parallax={parallax}
         />
       </Suspense>

@@ -1,7 +1,6 @@
 import { getDeviceTier } from "@/lib/deviceTier";
 import { gsap, ScrollTrigger, useGSAP } from "@/lib/gsap";
 import { whenIdle } from "@/lib/idle";
-import { isIntroRunning, subscribeIntro } from "@/lib/introStore";
 import { MOTION_ALLOWED_QUERY, REVEAL } from "@/lib/motion";
 import { isRevealVariant } from "@/lib/reveal";
 import type { RevealVariant } from "@/lib/reveal";
@@ -261,34 +260,19 @@ function startReveals(): () => void {
  * into view. With reduced motion none of it runs and the page simply shows in full.
  *
  * Setting up some thirty triggers measures the whole page, so it waits for a quiet moment after
- * hydration, the longest task of the load, and for the intro to hand the page over: nothing can
- * scroll before that, and the intro never loses a frame to it.
+ * hydration, the longest task of the load.
  */
 export function useReveal(): void {
   useGSAP(() => {
     const media = gsap.matchMedia();
     media.add(MOTION_ALLOWED_QUERY, (context) => {
       let stopReveals: (() => void) | undefined;
-      let cancelStart = () => {};
       const start = context.add("start", () => {
         stopReveals = startReveals();
       });
-      const startWhenQuiet = () => {
-        cancelStart();
-        cancelStart = whenIdle(() => {
-          // The intro's hand-over schedules this again.
-          if (isIntroRunning()) return;
-          stopWaitingForIntro();
-          start();
-        }, REVEAL.startTimeoutMs);
-      };
-      const stopWaitingForIntro = subscribeIntro(() => {
-        if (!isIntroRunning()) startWhenQuiet();
-      });
-      startWhenQuiet();
+      const cancelStart = whenIdle(() => start(), REVEAL.startTimeoutMs);
 
       return () => {
-        stopWaitingForIntro();
         cancelStart();
         stopReveals?.();
       };
