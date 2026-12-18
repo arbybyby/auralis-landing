@@ -2,15 +2,16 @@
 
 /* Design tokens. Utilities are generated from these (bg-void, text-display, py-section, ...). */
 @theme {
-  --color-void: #05070d;
-  --color-surface: #0b1020;
-  --color-surface-2: #121933;
+  /* Neutral graphite: the globe is the only coloured thing on the page. */
+  --color-void: #08090a;
+  --color-surface: #0f1011;
+  --color-surface-2: #18191b;
   --color-line: rgba(255, 255, 255, 0.08);
-  --color-text: #e8ecf7;
-  --color-muted: #8b95b3;
-  --color-accent: #5ee7ff;
-  --color-accent-2: #7c5cff;
-  --color-warm: #ffb86b;
+  --color-text: #ededeb;
+  --color-muted: #8c8c88;
+  /* UI emphasis is plain white; the signal orange is kept for live data and alerts. */
+  --color-accent: #f5f5f3;
+  --color-signal: #ff7a33;
 
   /* Fluid type scale */
   --text-display: clamp(3rem, 9vw, 9rem);
@@ -26,9 +27,9 @@
   --text-body--line-height: 1.6;
   --text-small: 0.875rem;
   --text-small--line-height: 1.5;
-  --text-eyebrow: 0.75rem;
-  --text-eyebrow--line-height: 1;
-  --text-eyebrow--letter-spacing: 0.14em;
+  --text-eyebrow: 0.8125rem;
+  --text-eyebrow--line-height: 1.2;
+  --text-eyebrow--letter-spacing: 0;
 
   /* Layout rhythm */
   --container-site: 1280px;
@@ -48,17 +49,6 @@
 @theme inline {
   --font-sans: var(--font-geist-sans), system-ui, sans-serif;
   --font-mono: var(--font-geist-mono), ui-monospace, monospace;
-  --font-serif: var(--font-instrument-serif), Georgia, serif;
-
-  /* The partner marquee (components/ui/Marquee.tsx) sets its own loop time from lib/motion.ts.
-     Inline, so the duration is read on the track itself rather than on :root, where it is unset. */
-  --animate-marquee: marquee var(--marquee-duration) linear infinite;
-
-  @keyframes marquee {
-    to {
-      transform: translateX(-50%);
-    }
-  }
 }
 
 @layer base {
@@ -141,7 +131,7 @@
     border-radius: inherit;
     background: radial-gradient(
       120% 80% at 50% 0%,
-      rgb(94 231 255 / 0.1),
+      rgb(255 255 255 / 0.05),
       transparent 65%
     );
     opacity: 0;
@@ -153,7 +143,7 @@
 
   @media (hover: hover) {
     &:hover {
-      border-color: rgb(94 231 255 / 0.3);
+      border-color: rgb(255 255 255 / 0.2);
     }
 
     &:hover::before {
@@ -229,35 +219,6 @@ html.reveals [data-reveal-waiting] {
   html.reveals [data-reveal-waiting] {
     opacity: 1;
   }
-}
-
-/* The hairline an eyebrow label draws as it reveals. Without the script both variables are unset,
-   so the line never shows. */
-[data-reveal="eyebrow"] {
-  position: relative;
-}
-
-[data-reveal="eyebrow"]::after {
-  content: "";
-  position: absolute;
-  inset-inline: 0;
-  bottom: -0.5rem;
-  height: 1px;
-  background-color: var(--color-accent);
-  transform: scaleX(var(--reveal-line, 0));
-  transform-origin: left;
-  opacity: var(--reveal-line-opacity, 0);
-  pointer-events: none;
-}
-
-/* Each word of split text masks itself as it rises into place. The extra padding, cancelled by
-   negative margins so the layout is untouched, keeps ascenders, descenders and the italic's
-   overhang clear of the clip; only the vertical axis clips, so letters can lean out sideways. */
-.reveal-mask {
-  overflow-x: visible;
-  overflow-y: clip;
-  padding-block: 0.15em 0.3em;
-  margin-block: -0.15em -0.3em;
 }
 
 @media (prefers-reduced-motion: reduce) {

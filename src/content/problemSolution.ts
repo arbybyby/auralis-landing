@@ -17,7 +17,7 @@ export const problemSolution: Beat[] = [
   },
   {
     title: "Auralis",
-    text: "One living model. Every signal aligned in space and time, updated in under half a second.",
+    text: "One model. Every source on the same grid and the same clock, refreshed as new passes land.",
     isSolution: true,
   },
 ];

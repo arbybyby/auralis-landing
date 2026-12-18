@@ -3,7 +3,7 @@ import type { ContentLink } from "@/content/types";
 
 export interface HeroContent {
   eyebrow: string;
-  headline: { lead: string; accent: string; end: string };
+  headline: string;
   subtitle: string;
   primaryCta: ContentLink;
   secondaryCta: ContentLink;
@@ -11,13 +11,13 @@ export interface HeroContent {
 }
 
 export const hero: HeroContent = {
-  eyebrow: "Earth intelligence platform",
-  headline: { lead: "See the planet ", accent: "think", end: "." },
+  eyebrow: "Earth observation, in one model",
+  headline: "See the planet think.",
   subtitle: site.description,
   primaryCta: { label: "Request early access", href: "#access" },
-  secondaryCta: { label: "Watch the demo", href: "#live" },
+  secondaryCta: { label: "See live telemetry", href: "#live" },
   hints: {
-    cursor: "Move your cursor to explore",
+    cursor: "Move your cursor to turn the globe",
     tilt: "Tilt your device",
     scroll: "Scroll",
   },

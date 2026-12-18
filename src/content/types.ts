@@ -7,7 +7,3 @@ export interface TitledItem {
   title: string;
   text: string;
 }
-
-export interface NumberedItem extends TitledItem {
-  number: string;
-}

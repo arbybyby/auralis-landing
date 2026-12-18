@@ -2,6 +2,7 @@ import type { ComponentPropsWithoutRef, ReactNode, Ref } from "react";
 
 import { cn } from "@/lib/utils";
 
+/** Only the primary action carries an arrow. */
 type ButtonVariant = "primary" | "ghost";
 
 interface SharedProps {
@@ -27,10 +28,8 @@ const base =
   "group inline-flex items-center justify-center gap-2 rounded-full px-6 py-3.5 text-small font-medium transition duration-300 ease-out-expo";
 
 const variants: Record<ButtonVariant, string> = {
-  primary:
-    "bg-accent text-void hover:shadow-[0_0_2.5rem_-0.25rem_var(--color-accent)]",
-  ghost:
-    "border border-line text-text hover:border-accent hover:text-accent hover:shadow-[0_0_2rem_-0.75rem_var(--color-accent)]",
+  primary: "bg-accent text-void hover:bg-white",
+  ghost: "border border-line text-text hover:border-muted",
 };
 
 function ArrowIcon() {
@@ -60,7 +59,7 @@ export function Button(props: ButtonProps) {
     return (
       <a {...anchorProps} className={buttonClasses(variant, className)}>
         {children}
-        <ArrowIcon />
+        {variant === "primary" && <ArrowIcon />}
       </a>
     );
   }
@@ -73,7 +72,7 @@ export function Button(props: ButtonProps) {
       className={buttonClasses(variant, className)}
     >
       {children}
-      <ArrowIcon />
+      {variant === "primary" && <ArrowIcon />}
     </button>
   );
 }

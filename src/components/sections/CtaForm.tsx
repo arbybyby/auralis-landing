@@ -27,7 +27,7 @@ export function CtaForm({ copy }: CtaFormProps) {
 
   if (status === "success") {
     return (
-      <p role="status" className="text-h3 font-medium text-accent">
+      <p role="status" className="text-h3 font-medium">
         {copy.success}
       </p>
     );
@@ -55,7 +55,7 @@ export function CtaForm({ copy }: CtaFormProps) {
       <p
         id={messageId}
         role="alert"
-        className="mt-3 min-h-5 pl-6 text-small text-warm"
+        className="mt-3 min-h-5 pl-6 text-small text-signal"
       >
         {status === "invalid" ? copy.invalid : null}
       </p>

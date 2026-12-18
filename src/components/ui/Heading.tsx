@@ -19,16 +19,3 @@ export function Heading({ level, className, ...props }: HeadingProps) {
   const Tag = `h${level}` as const;
   return <Tag className={cn(levelStyles[level], className)} {...props} />;
 }
-
-/** Italic serif highlight for a single word inside a heading. */
-export function Accent({
-  className,
-  ...props
-}: ComponentPropsWithoutRef<"span">) {
-  return (
-    <span
-      className={cn("font-serif text-accent italic", className)}
-      {...props}
-    />
-  );
-}

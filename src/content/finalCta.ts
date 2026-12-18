@@ -22,8 +22,8 @@ export interface FooterContent {
 }
 
 export const finalCta: FinalCtaContent = {
-  title: "Give your team a planet-scale view.",
-  text: "Join the early access list. We onboard a limited number of teams each month.",
+  title: "Get the preview",
+  text: "We open access a few teams at a time, starting with wildfire and shipping.",
   form: {
     label: "Work email",
     placeholder: "you@company.com",

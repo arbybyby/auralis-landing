@@ -197,7 +197,7 @@ export const SCENE_KEYFRAMES: readonly SceneKeyframe[] = [
   },
   {
     // All but gone, so the quote stands alone; low enough that the canvas pauses.
-    sectionId: "testimonial",
+    sectionId: "scenario",
     desktop: {
       x: 0,
       y: 0,

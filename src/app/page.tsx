@@ -6,8 +6,8 @@ import { HowItWorks } from "@/components/sections/HowItWorks";
 import { LiveData } from "@/components/sections/LiveData";
 import { Navbar } from "@/components/sections/Navbar";
 import { ProblemSolution } from "@/components/sections/ProblemSolution";
-import { Testimonial } from "@/components/sections/Testimonial";
-import { TrustStrip } from "@/components/sections/TrustStrip";
+import { Scenario } from "@/components/sections/Scenario";
+import { Sources } from "@/components/sections/Sources";
 import { UseCases } from "@/components/sections/UseCases";
 import { ScrollReveals } from "@/components/ScrollReveals";
 import { SmoothScroll } from "@/components/SmoothScroll";
@@ -25,13 +25,13 @@ export default function HomePage() {
       <Navbar />
       <main id="main" tabIndex={-1} className="outline-none">
         <Hero />
-        <TrustStrip />
+        <Sources />
         <ProblemSolution />
         <Features />
         <HowItWorks />
         <LiveData />
         <UseCases />
-        <Testimonial />
+        <Scenario />
         <FinalCta />
       </main>
       <Footer />
