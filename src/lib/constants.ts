@@ -105,7 +105,7 @@ export const SCENE_TIERS = {
     arcCount: 7,
     frameRate: null,
     pointerGlow: true,
-    fullIntro: true,
+    fullIntro: false,
   },
   medium: {
     dpr: { min: 1, max: 1.25 },
@@ -117,7 +117,7 @@ export const SCENE_TIERS = {
     arcCount: 4,
     frameRate: null,
     pointerGlow: true,
-    fullIntro: true,
+    fullIntro: false,
   },
   // No bloom, no trails, no pointer glow, half the frame rate: the planet still turns and arcs fly.
   low: {

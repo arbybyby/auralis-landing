@@ -384,6 +384,9 @@ const QUICK_TIERS = Object.entries(SCENE_TIERS)
   .filter(([, settings]) => !settings.fullIntro)
   .map(([tier]) => tier);
 
+/** When no tier plays the full intro, every visit gets the plain fade from first paint. */
+const INTRO_DISABLED = QUICK_TIERS.length === Object.keys(SCENE_TIERS).length;
+
 /**
  * Runs at the top of the page while the HTML is parsed, before first paint. A device that cannot
  * run the scene shows the static planet and the page at once, with no loader and no intro; the
@@ -446,6 +449,7 @@ export const INTRO_BOOT_SCRIPT = `(function () {
       tier = "low";
     }
     quick =
+      ${INTRO_DISABLED} ||
       ${JSON.stringify(QUICK_TIERS)}.indexOf(tier) !== -1 ||
       sessionStorage.getItem("${INTRO.storageKey}") ||
       location.hash ||
