@@ -9,9 +9,9 @@
   --color-line: rgba(255, 255, 255, 0.08);
   --color-text: #ededeb;
   --color-muted: #8c8c88;
-  /* UI emphasis is plain white; the signal orange is kept for live data and alerts. */
+  /* UI emphasis is plain white; the planet's cyan marks live data and alerts. */
   --color-accent: #f5f5f3;
-  --color-signal: #ff7a33;
+  --color-signal: #5ee7ff;
 
   /* Fluid type scale */
   --text-display: clamp(3rem, 9vw, 9rem);
