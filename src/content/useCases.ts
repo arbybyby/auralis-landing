@@ -5,12 +5,14 @@ export interface UseCase {
 }
 
 export interface UseCasesContent {
+  label: string;
   title: string;
   columns: { industry: string; question: string; layers: string };
   items: UseCase[];
 }
 
 export const useCases: UseCasesContent = {
+  label: "Use cases",
   title: "Who it is for",
   columns: {
     industry: "Team",

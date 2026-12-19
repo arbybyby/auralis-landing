@@ -6,11 +6,13 @@ export interface Step {
 }
 
 export interface HowItWorksContent {
+  label: string;
   title: string;
   steps: Step[];
 }
 
 export const howItWorks: HowItWorksContent = {
+  label: "How it works",
   title: "From raw signal to a decision",
   steps: [
     {

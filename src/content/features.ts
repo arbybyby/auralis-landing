@@ -8,6 +8,7 @@ export interface QueryAnswerRow {
 
 export interface FeaturesContent {
   eyebrow: string;
+  aside: string;
   title: string;
   query: TitledItem & {
     prompt: string;
@@ -21,6 +22,7 @@ export interface FeaturesContent {
 
 export const features: FeaturesContent = {
   eyebrow: "Platform",
+  aside: "Sample answers, illustrative",
   title: "Ask the planet a question",
   query: {
     title: "Questions in plain language",

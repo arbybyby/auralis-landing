@@ -22,7 +22,7 @@ export function LiveData() {
       <Heading
         level={2}
         id="live-title"
-        className="mt-6 max-w-3xl"
+        className="mt-6 max-w-4xl text-[clamp(2.5rem,6vw,5.5rem)] leading-[0.95] tracking-[-0.045em]"
         {...reveal()}
       >
         {liveData.title}

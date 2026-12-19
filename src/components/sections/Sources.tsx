@@ -15,10 +15,10 @@ export function Sources() {
               key={fact.label}
               className="flex flex-col gap-3 px-3 first:pl-0 last:pr-0 sm:px-8"
             >
-              <dd className="order-first text-h3 leading-none font-medium sm:text-h2 sm:leading-none">
+              <dd className="order-first font-display text-[clamp(1.75rem,5vw,4.5rem)] leading-none font-light tracking-[-0.04em]">
                 {fact.value}
               </dd>
-              <dt className="text-eyebrow text-muted sm:text-small">
+              <dt className="font-mono text-[0.6875rem] text-muted">
                 {fact.label}
               </dt>
             </div>

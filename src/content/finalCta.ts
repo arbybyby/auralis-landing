@@ -10,6 +10,8 @@ export interface EmailFormContent {
 }
 
 export interface FinalCtaContent {
+  label: string;
+  aside: string;
   title: string;
   text: string;
   form: EmailFormContent;
@@ -22,7 +24,9 @@ export interface FooterContent {
 }
 
 export const finalCta: FinalCtaContent = {
-  title: "Get the preview",
+  label: "Early access",
+  aside: "A few teams at a time",
+  title: "Get the preview.",
   text: "We open access a few teams at a time, starting with wildfire and shipping.",
   form: {
     label: "Work email",

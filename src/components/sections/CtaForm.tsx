@@ -27,7 +27,10 @@ export function CtaForm({ copy }: CtaFormProps) {
 
   if (status === "success") {
     return (
-      <p role="status" className="text-h3 font-medium">
+      <p
+        role="status"
+        className="font-display text-h3 font-semibold text-signal"
+      >
         {copy.success}
       </p>
     );
@@ -37,7 +40,7 @@ export function CtaForm({ copy }: CtaFormProps) {
     <form
       onSubmit={handleSubmit}
       noValidate
-      className="relative w-full max-w-xl lg:justify-self-end"
+      className="relative w-full lg:w-[34rem]"
     >
       <label htmlFor={inputId} className="sr-only">
         {copy.label}
@@ -52,14 +55,14 @@ export function CtaForm({ copy }: CtaFormProps) {
           onChange={(event) => setEmail(event.target.value)}
           aria-invalid={status === "invalid"}
           aria-describedby={status === "invalid" ? messageId : undefined}
-          className="min-w-0 flex-1 border border-line bg-surface px-6 py-3.5 text-small text-text placeholder:text-muted focus:border-accent"
+          className="min-h-12 min-w-0 flex-1 border border-line bg-surface px-4 py-3 font-mono text-small text-text placeholder:text-muted focus:border-accent"
         />
         <Button type="submit">{copy.submit}</Button>
       </div>
       <p
         id={messageId}
         role="alert"
-        className="absolute top-full mt-3 pl-6 text-small text-signal"
+        className="absolute top-full mt-3 font-mono text-[0.6875rem] text-signal"
       >
         {status === "invalid" ? copy.invalid : null}
       </p>

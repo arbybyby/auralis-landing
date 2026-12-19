@@ -54,7 +54,7 @@ export function StaticPlanetFallback() {
     >
       <div className="absolute top-(--planet-y) left-(--planet-x) size-(--planet-size) -translate-x-1/2 -translate-y-1/2 bg-[radial-gradient(closest-side,rgb(94_231_255/0.12),rgb(124_92_255/0.06)_65%,transparent)] lg:top-(--planet-y-lg) lg:left-(--planet-x-lg) lg:size-(--planet-size-lg)">
         {/* The bloom's faint haze reaches the picture's edges; feathering them hides the seam. */}
-        <div className="size-full bg-(image:--planet-poster) mask-radial-from-80% mask-radial-closest-side bg-cover mix-blend-screen" />
+        <div className="size-full bg-(image:--planet-poster) mask-radial-from-55% mask-radial-closest-side bg-cover mix-blend-screen" />
       </div>
     </div>
   );

@@ -15,7 +15,7 @@
   --color-signal: #5ee7ff;
 
   /* Fluid type scale */
-  --text-display: clamp(4.25rem, 14.6vw, 13.5rem);
+  --text-display: clamp(3.75rem, 14.6vw, 17rem);
   --text-display--line-height: 0.84;
   --text-display--letter-spacing: -0.055em;
   --text-h2: clamp(2.25rem, 4.8vw, 4rem);
@@ -35,9 +35,9 @@
   --text-eyebrow--letter-spacing: 0;
 
   /* Layout rhythm */
-  --container-site: 1280px;
-  --spacing-gutter: clamp(1.25rem, 5vw, 3rem);
-  --spacing-section: clamp(5rem, 12vw, 10rem);
+  --container-site: 1760px;
+  --spacing-gutter: clamp(1rem, 4vw, 4.5rem);
+  --spacing-section: clamp(4rem, 9vw, 8rem);
 
   /* Square corners throughout, like a printed page. */
   --radius-sm: 0;

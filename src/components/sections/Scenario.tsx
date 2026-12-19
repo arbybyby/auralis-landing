@@ -13,7 +13,7 @@ export function Scenario() {
         <span>{scenario.note}</span>
       </div>
 
-      <div className="mt-8 grid gap-10 lg:grid-cols-[minmax(0,26rem)_1fr] lg:gap-14">
+      <div className="mt-8 grid gap-10 lg:grid-cols-[minmax(0,30rem)_1fr] lg:gap-14">
         <p {...reveal()} className="flex flex-col">
           <span className="font-display text-[clamp(7rem,17vw,14rem)] leading-[0.8] font-light tracking-[-0.06em] text-signal">
             {scenario.outcome.value}
