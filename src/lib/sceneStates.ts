@@ -37,14 +37,14 @@ export const SCENE_STATE_KEYS = [
 // moved aside, and it never sits under buttons or the form.
 export const SCENE_KEYFRAMES: readonly SceneKeyframe[] = [
   {
-    // Far enough right that the headline clears it from 1024px to 2560px wide; on mobile, small
-    // and low so it rises from behind the buttons rather than the subtitle.
+    // Large and cut by the right edge, with the headline set over it, as on a front page. On
+    // mobile it sits between the headline and the lede, off to the right.
     sectionId: "top",
     desktop: {
-      x: 2.3,
-      y: -0.25,
+      x: 2.7,
+      y: -0.4,
       z: 0,
-      scale: 0.9,
+      scale: 1.2,
       rotationY: 0,
       atmosphere: 1,
       orbits: 1,
@@ -52,10 +52,10 @@ export const SCENE_KEYFRAMES: readonly SceneKeyframe[] = [
       bloom: 1,
     },
     mobile: {
-      x: 0,
-      y: -2.2,
+      x: 0.7,
+      y: 0.1,
       z: 0,
-      scale: 0.62,
+      scale: 0.78,
       rotationY: 0,
       atmosphere: 1,
       orbits: 1,

@@ -7,6 +7,7 @@ export interface SiteContent {
   skipLink: string;
   nav: ContentLink[];
   navCta: ContentLink;
+  folio: { issue: string; live: string };
   navLabels: {
     primary: string;
     openMenu: string;
@@ -27,6 +28,7 @@ export const site: SiteContent = {
     { label: "Access", href: "#access" },
   ],
   navCta: { label: "Request access", href: "#access" },
+  folio: { issue: "Vol. 1 · No. 1", live: "Live" },
   navLabels: {
     primary: "Primary",
     openMenu: "Open menu",

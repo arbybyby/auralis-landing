@@ -25,11 +25,12 @@ interface ButtonAsButtonProps
 type ButtonProps = ButtonAsLinkProps | ButtonAsButtonProps;
 
 const base =
-  "group inline-flex items-center justify-center gap-2 rounded-full px-6 py-3.5 text-small font-medium transition duration-300 ease-out-expo";
+  "group inline-flex min-h-12 items-center justify-center gap-2 px-6 py-3 font-display text-small font-semibold transition duration-300 ease-out-expo";
 
 const variants: Record<ButtonVariant, string> = {
   primary: "bg-accent text-void hover:bg-white",
-  ghost: "border border-line text-text hover:border-muted",
+  ghost:
+    "px-0 text-text underline decoration-line underline-offset-[6px] hover:decoration-text",
 };
 
 function ArrowIcon() {

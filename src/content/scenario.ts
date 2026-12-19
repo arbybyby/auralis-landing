@@ -8,15 +8,18 @@ export interface ScenarioEvent {
 
 export interface ScenarioContent {
   eyebrow: string;
+  /** Says the story is a constructed example. */
+  note: string;
   title: string;
   text: string;
   events: ScenarioEvent[];
-  outcome: { value: string; label: string };
+  outcome: { value: string; unit: string; label: string };
 }
 
 /** A worked example of one alert, told as a timeline. Illustrative, like the rest of the site. */
 export const scenario: ScenarioContent = {
-  eyebrow: "Scenario",
+  eyebrow: "Scenario · wildfire",
+  note: "Illustrative, built from public data",
   title: "A dry-lightning afternoon in the Alentejo",
   text: "How a single fire gets from a satellite pixel to the team that can act on it.",
   events: [
@@ -42,5 +45,9 @@ export const scenario: ScenarioContent = {
       text: "The first public report of the fire goes out.",
     },
   ],
-  outcome: { value: "12 min", label: "ahead of the first bulletin" },
+  outcome: {
+    value: "12",
+    unit: "minutes",
+    label: "ahead of the first bulletin",
+  },
 };

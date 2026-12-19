@@ -52,7 +52,7 @@ export function CtaForm({ copy }: CtaFormProps) {
           onChange={(event) => setEmail(event.target.value)}
           aria-invalid={status === "invalid"}
           aria-describedby={status === "invalid" ? messageId : undefined}
-          className="min-w-0 flex-1 rounded-full border border-line bg-surface px-6 py-3.5 text-small text-text placeholder:text-muted focus:border-accent"
+          className="min-w-0 flex-1 border border-line bg-surface px-6 py-3.5 text-small text-text placeholder:text-muted focus:border-accent"
         />
         <Button type="submit">{copy.submit}</Button>
       </div>

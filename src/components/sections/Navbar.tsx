@@ -10,6 +10,8 @@ import { MOBILE_MENU_REVEAL } from "@/lib/constants";
 import { startSmoothScroll, stopSmoothScroll } from "@/lib/smoothScroll";
 import { cn } from "@/lib/utils";
 
+import { UtcClock, UtcDate } from "@/components/ui/UtcClock";
+
 // The full navigation replaces the menu from Tailwind's md breakpoint up.
 const DESKTOP_NAV_QUERY = "(min-width: 48rem)";
 const MENU_ID = "mobile-menu";
@@ -83,69 +85,84 @@ export function Navbar() {
   });
 
   return (
-    <header
-      onKeyDown={trapFocus}
-      className="fixed inset-x-0 top-0 z-50 border-b border-line"
-    >
+    <header onKeyDown={trapFocus} className="fixed inset-x-0 top-0 z-50">
       {/* The blur sits on its own layer: a backdrop-filter on the header itself would make it the
           containing block for the fixed menu below and squeeze the menu into the header's height. */}
       <div
         aria-hidden
-        className="absolute inset-0 -z-10 bg-void/40 backdrop-blur-xl"
+        className="absolute inset-0 -z-10 bg-void/85 backdrop-blur-xl"
       />
-      <Container className="flex h-16 items-center justify-between">
-        <a href="#top" onClick={close} className="relative z-10">
-          <AuralisLogo />
-        </a>
-
-        <nav aria-label={site.navLabels.primary} className="hidden md:block">
-          <ul className="flex items-center gap-8">
-            {site.nav.map((link) => (
-              <li key={link.href}>
-                <a
-                  href={link.href}
-                  className="link-underline text-small text-muted transition-colors duration-300 hover:text-text"
-                >
-                  {link.label}
-                </a>
-              </li>
-            ))}
-          </ul>
-        </nav>
-
-        <div className="flex items-center gap-4">
-          <a
-            href={site.navCta.href}
-            className="hidden rounded-full border border-line px-5 py-2.5 text-small font-medium transition-colors duration-300 hover:border-accent hover:text-accent md:inline-block"
-          >
-            {site.navCta.label}
-          </a>
-          <button
-            ref={toggleRef}
-            type="button"
-            aria-expanded={isOpen}
-            aria-controls={MENU_ID}
-            aria-label={
-              isOpen ? site.navLabels.closeMenu : site.navLabels.openMenu
-            }
-            onClick={() => setIsOpen((open) => !open)}
-            className="relative z-10 flex size-10 items-center justify-center md:hidden"
-          >
-            <span aria-hidden className="relative block h-3.5 w-6">
-              <span
-                className={cn(
-                  BURGER_LINE,
-                  isOpen ? "rotate-45" : "-translate-y-1.5",
-                )}
-              />
-              <span
-                className={cn(
-                  BURGER_LINE,
-                  isOpen ? "-rotate-45" : "translate-y-1.5",
-                )}
-              />
+      {/* Folio line, as at the top of a newspaper page, carrying the live clock. */}
+      <Container>
+        <div className="flex h-8 items-center justify-between border-b border-line font-mono text-[0.6875rem] text-muted">
+          <span className="flex gap-6">
+            <span className="text-text">{site.folio.issue}</span>
+            <UtcDate className="hidden sm:inline" />
+          </span>
+          <span className="flex items-center gap-6">
+            <UtcClock />
+            <span className="flex items-center gap-2">
+              <span aria-hidden className="size-1.5 bg-signal" />
+              {site.folio.live}
             </span>
-          </button>
+          </span>
+        </div>
+      </Container>
+      <Container className="relative">
+        <div className="flex h-16 items-center justify-between border-b-[3px] border-text">
+          <a href="#top" onClick={close} className="relative z-10">
+            <AuralisLogo />
+          </a>
+
+          <nav aria-label={site.navLabels.primary} className="hidden md:block">
+            <ul className="flex items-center gap-8">
+              {site.nav.map((link) => (
+                <li key={link.href}>
+                  <a
+                    href={link.href}
+                    className="link-underline font-display text-small transition-colors duration-300 hover:text-signal"
+                  >
+                    {link.label}
+                  </a>
+                </li>
+              ))}
+            </ul>
+          </nav>
+
+          <div className="flex items-center gap-4">
+            <a
+              href={site.navCta.href}
+              className="link-underline hidden font-display text-small font-medium text-signal md:inline-block"
+            >
+              {site.navCta.label} →
+            </a>
+            <button
+              ref={toggleRef}
+              type="button"
+              aria-expanded={isOpen}
+              aria-controls={MENU_ID}
+              aria-label={
+                isOpen ? site.navLabels.closeMenu : site.navLabels.openMenu
+              }
+              onClick={() => setIsOpen((open) => !open)}
+              className="relative z-10 flex size-10 items-center justify-center md:hidden"
+            >
+              <span aria-hidden className="relative block h-3.5 w-6">
+                <span
+                  className={cn(
+                    BURGER_LINE,
+                    isOpen ? "rotate-45" : "-translate-y-1.5",
+                  )}
+                />
+                <span
+                  className={cn(
+                    BURGER_LINE,
+                    isOpen ? "-rotate-45" : "translate-y-1.5",
+                  )}
+                />
+              </span>
+            </button>
+          </div>
         </div>
       </Container>
 
@@ -161,7 +178,7 @@ export function Navbar() {
         )}
       >
         {/* Scrolls below the header row, so on short screens no link slides under the logo. */}
-        <ul className="mt-16 flex min-h-0 flex-1 flex-col gap-6 overflow-y-auto overscroll-contain px-gutter pt-10 pb-12">
+        <ul className="mt-24 flex min-h-0 flex-1 flex-col gap-6 overflow-y-auto overscroll-contain px-gutter pt-10 pb-12">
           {site.nav.map((link, index) => (
             <li
               key={link.href}
@@ -171,7 +188,7 @@ export function Navbar() {
               <a
                 href={link.href}
                 onClick={close}
-                className="text-h2 font-medium"
+                className="font-display text-h2 font-bold"
               >
                 {link.label}
               </a>
@@ -184,7 +201,7 @@ export function Navbar() {
             <a
               href={site.navCta.href}
               onClick={close}
-              className="inline-block rounded-full bg-accent px-6 py-3.5 text-small font-medium text-void"
+              className="inline-block bg-accent px-6 py-3.5 font-display text-small font-semibold text-void"
             >
               {site.navCta.label}
             </a>

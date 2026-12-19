@@ -2,29 +2,32 @@
 
 /* Design tokens. Utilities are generated from these (bg-void, text-display, py-section, ...). */
 @theme {
-  /* Neutral graphite: the globe is the only coloured thing on the page. */
-  --color-void: #08090a;
-  --color-surface: #0f1011;
-  --color-surface-2: #18191b;
-  --color-line: rgba(255, 255, 255, 0.08);
-  --color-text: #ededeb;
-  --color-muted: #8c8c88;
+  /* Newsprint at night: warm off-white on near-black; the globe is the only coloured thing. */
+  --color-void: #0b0b0c;
+  --color-surface: #111112;
+  --color-surface-2: #1c1c1e;
+  --color-line: rgba(236, 235, 230, 0.16);
+  --color-text: #ecebe6;
+  --color-muted: #9c9b95;
+  --color-copy: #c9c7c1;
   /* UI emphasis is plain white; the planet's cyan marks live data and alerts. */
-  --color-accent: #f5f5f3;
+  --color-accent: #ecebe6;
   --color-signal: #5ee7ff;
 
   /* Fluid type scale */
-  --text-display: clamp(3rem, 9vw, 9rem);
-  --text-display--line-height: 0.95;
-  --text-display--letter-spacing: -0.04em;
-  --text-h2: clamp(2rem, 5vw, 4rem);
-  --text-h2--line-height: 1.05;
+  --text-display: clamp(4.25rem, 14.6vw, 13.5rem);
+  --text-display--line-height: 0.84;
+  --text-display--letter-spacing: -0.055em;
+  --text-h2: clamp(2.25rem, 4.8vw, 4rem);
+  --text-h2--line-height: 1;
   --text-h2--letter-spacing: -0.03em;
+  --text-lede: clamp(1.25rem, 1rem + 0.8vw, 1.625rem);
+  --text-lede--line-height: 1.28;
   --text-h3: clamp(1.25rem, 2.2vw, 1.75rem);
   --text-h3--line-height: 1.2;
   --text-h3--letter-spacing: -0.01em;
-  --text-body: clamp(1rem, 0.95rem + 0.3vw, 1.125rem);
-  --text-body--line-height: 1.6;
+  --text-body: clamp(1.0625rem, 1rem + 0.3vw, 1.1875rem);
+  --text-body--line-height: 1.55;
   --text-small: 0.875rem;
   --text-small--line-height: 1.5;
   --text-eyebrow: 0.8125rem;
@@ -36,19 +39,21 @@
   --spacing-gutter: clamp(1.25rem, 5vw, 3rem);
   --spacing-section: clamp(5rem, 12vw, 10rem);
 
-  --radius-sm: 0.5rem;
-  --radius-md: 0.875rem;
-  --radius-lg: 1.5rem;
-  --radius-xl: 2rem;
+  /* Square corners throughout, like a printed page. */
+  --radius-sm: 0;
+  --radius-md: 0;
+  --radius-lg: 0;
+  --radius-xl: 0;
 
   --ease-out-expo: cubic-bezier(0.16, 1, 0.3, 1);
   --ease-in-out: cubic-bezier(0.65, 0, 0.35, 1);
 }
 
-/* next/font exposes --font-geist-*; map them onto the theme font tokens. */
+/* next/font exposes one variable per family; map them onto the theme font tokens. */
 @theme inline {
-  --font-sans: var(--font-geist-sans), system-ui, sans-serif;
-  --font-mono: var(--font-geist-mono), ui-monospace, monospace;
+  --font-display: var(--font-bricolage), system-ui, sans-serif;
+  --font-serif: var(--font-newsreader), Georgia, serif;
+  --font-mono: var(--font-spline-mono), ui-monospace, monospace;
 }
 
 @layer base {
@@ -66,7 +71,7 @@
 
   body {
     color: var(--color-text);
-    font-family: var(--font-sans);
+    font-family: var(--font-serif);
     font-size: var(--text-body);
     line-height: var(--text-body--line-height);
     text-rendering: optimizeLegibility;

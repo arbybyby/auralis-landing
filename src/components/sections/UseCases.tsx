@@ -32,7 +32,7 @@ export function UseCases() {
               key={item.title}
               className="grid gap-2 border-t border-line py-6 md:grid-cols-[1fr_1.6fr_1.2fr] md:gap-8"
             >
-              <h3 className="font-medium">{item.title}</h3>
+              <h3 className="font-display font-semibold">{item.title}</h3>
               <p className="text-muted">{item.text}</p>
               <p className="font-mono text-eyebrow text-muted md:pt-1">
                 {item.layers}

@@ -1,5 +1,9 @@
 import type { Metadata, Viewport } from "next";
-import { Geist, Geist_Mono } from "next/font/google";
+import {
+  Bricolage_Grotesque,
+  Newsreader,
+  Spline_Sans_Mono,
+} from "next/font/google";
 
 import { GrainOverlay } from "@/components/ui/GrainOverlay";
 import { SkipLink } from "@/components/ui/SkipLink";
@@ -7,14 +11,26 @@ import { site } from "@/content/site";
 
 import "./globals.css";
 
-const geistSans = Geist({
-  variable: "--font-geist-sans",
+// Display: a grotesque set very large and tight, like a front page.
+const display = Bricolage_Grotesque({
+  variable: "--font-bricolage",
   subsets: ["latin"],
+  axes: ["opsz"],
   display: "swap",
 });
 
-const geistMono = Geist_Mono({
-  variable: "--font-geist-mono",
+// Reading text is a serif, as in print.
+const serif = Newsreader({
+  variable: "--font-newsreader",
+  subsets: ["latin"],
+  style: ["normal", "italic"],
+  axes: ["opsz"],
+  display: "swap",
+});
+
+// Instrument readouts: numbers, labels, sources.
+const mono = Spline_Sans_Mono({
+  variable: "--font-spline-mono",
   subsets: ["latin"],
   display: "swap",
 });
@@ -36,7 +52,7 @@ export const metadata: Metadata = {
 };
 
 export const viewport: Viewport = {
-  themeColor: "#08090a",
+  themeColor: "#0b0b0c",
 };
 
 export default function RootLayout({ children }: LayoutProps<"/">) {
@@ -44,7 +60,7 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
     // The boot script may mark <html> with a class before hydration.
     <html
       lang="en"
-      className={`${geistSans.variable} ${geistMono.variable}`}
+      className={`${display.variable} ${serif.variable} ${mono.variable}`}
       suppressHydrationWarning
     >
       <body>

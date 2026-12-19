@@ -6,7 +6,7 @@ export function SkipLink({ label }: SkipLinkProps) {
   return (
     <a
       href="#main"
-      className="fixed top-3 left-3 z-[100] -translate-y-20 rounded-full bg-accent px-5 py-2.5 text-small font-medium text-void focus:translate-y-0"
+      className="fixed top-3 left-3 z-[100] -translate-y-20 bg-accent px-5 py-2.5 font-display text-small font-medium text-void focus:translate-y-0"
     >
       {label}
     </a>

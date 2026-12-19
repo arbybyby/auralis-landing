@@ -99,7 +99,7 @@ export function Features() {
         <ul className="grid divide-y divide-line rounded-lg border border-line px-6 md:grid-cols-2 md:gap-8 md:divide-y-0 md:px-8 lg:col-span-2">
           {more.map((item) => (
             <li key={item.title} className="py-6">
-              <h3 className="font-medium">{item.title}</h3>
+              <h3 className="font-display font-semibold">{item.title}</h3>
               <p className="mt-2 text-small text-muted">{item.text}</p>
             </li>
           ))}

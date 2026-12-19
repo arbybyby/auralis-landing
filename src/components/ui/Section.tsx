@@ -13,6 +13,8 @@ interface SectionProps extends SectionElementProps {
   labelledBy?: string;
   /** Classes for the inner container. */
   containerClassName?: string;
+  /** Opens the section with a heavy rule, like a new story on a front page. */
+  rule?: boolean;
 }
 
 export function Section({
@@ -21,6 +23,7 @@ export function Section({
   labelledBy,
   className,
   containerClassName,
+  rule = true,
   children,
   ...props
 }: SectionProps) {
@@ -31,10 +34,24 @@ export function Section({
       ref={ref}
       aria-labelledby={labelledBy}
       // Offsets in-page anchors so the fixed navbar does not cover the heading.
-      className={cn("relative scroll-mt-20 py-section", className)}
+      className={cn("relative scroll-mt-28 py-section", className)}
       {...props}
     >
-      <Container className={containerClassName}>{children}</Container>
+      <Container className={rule ? undefined : containerClassName}>
+        {rule ? (
+          // The rule sits inside the gutter, so it lines up with the masthead's.
+          <div
+            className={cn(
+              "border-t-[3px] border-text pt-5",
+              containerClassName,
+            )}
+          >
+            {children}
+          </div>
+        ) : (
+          children
+        )}
+      </Container>
     </Tag>
   );
 }

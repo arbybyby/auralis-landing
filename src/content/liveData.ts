@@ -8,6 +8,7 @@ export interface Metric {
 }
 
 export interface LiveDataContent {
+  label: string;
   title: string;
   liveLabel: string;
   window: string;
@@ -15,7 +16,8 @@ export interface LiveDataContent {
 }
 
 export const liveData: LiveDataContent = {
-  title: "The planet, in real time",
+  label: "Telemetry",
+  title: "What the globe saw while you slept.",
   liveLabel: "Live",
   window: "Last 24 h",
   metrics: [
